@@ -23,7 +23,6 @@
  */
 
 $string['contextid'] = 'ID do contexto';
-$string['error_nosudoers'] = 'Nenhum usuário privilegiado encontrado.';
 $string['error_sudo_start'] = 'Não foi possível iniciar a sessão privilegiada.';
 $string['event_sudo_ended'] = 'Sessão privilegiada encerrada';
 $string['event_sudo_started'] = 'Sessão privilegiada iniciada';
@@ -53,3 +52,4 @@ $string['sudoer_delete'] = 'Remover usuário privilegiado';
 $string['sudoer_note'] = 'Observação';
 $string['sudoer_update'] = 'Atualizar usuário privilegiado';
 $string['sudoers'] = 'Usuários privilegiados';
+$string['tenant'] = 'Tenant';
