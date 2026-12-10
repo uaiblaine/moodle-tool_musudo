@@ -4,14 +4,16 @@ Plugin versioning is derived from Moodle releases, it does not comply with the s
 
 The format of this change log follows the advice given at [Keep a CHANGELOG](https://keepachangelog.com).
 
-## [Unreleased]
+## [v5.3.2.01](https://github.com/mutms/moodle-tool_musudo/) - 2026-12-XX
 
 ### Added
 
-- Czech translation and AI-produced previews of German, French, Italian, Portuguese and Spanish translations
+- maximum duration of privileged sessions, 1 hour by default
 
 ### Changed
 
+- privileged users list requires new tool/musudo:view capability instead of moodle/site:config
+- internal redesign of privileged sessions to improve reliability, changes of privileges apply to active sessions
 - new privileged user is selected in a users picker panel with identity columns and paging instead of an autocomplete
 - migration to new forms library
 - privilege contexts are selected by level (system, tenant, category, course) with searchable pickers

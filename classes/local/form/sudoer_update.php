@@ -43,11 +43,12 @@ final class sudoer_update extends form {
 
         $this->add(new textarea('note', get_string('sudoer_note', 'tool_musudo'), ['rows' => 3]));
 
-        if (mfa::is_mfa_enabled()) {
+        // Keep the checkbox when MFA plugin is disabled, otherwise the requirement could not be removed.
+        if (mfa::is_mfa_enabled() || !empty($this->get_current_data()['mfarequired'])) {
             $this->add(new checkbox('mfarequired', get_string('mfarequired', 'tool_musudo')));
         }
 
-        // Dealing with deleted roles would be a hassle here...
+        // Privileges with deleted roles are not in current data, saving removes them.
         $this->add_privileges();
 
         $this->add(new buttons('buttons'));

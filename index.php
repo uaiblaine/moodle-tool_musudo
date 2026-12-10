@@ -37,6 +37,7 @@ admin_externalpage_setup('tool_musudo_sudoers', '', null, '', ['pagelayout' => '
 $report = \tool_musudo\mureport\system_report\sudoers::make_instance();
 $report->require_access();
 $report->init_page();
+$PAGE->set_heading(get_string('sudoers', 'tool_musudo'));
 
 $buttons = [];
 
@@ -56,6 +57,11 @@ if ($buttons) {
 }
 
 echo $OUTPUT->header();
+
+if (!\tool_musudo\local\mfa::is_mfa_enabled() && $DB->record_exists('tool_musudo_sudoer', ['mfarequired' => 1])) {
+    $url = new moodle_url('/admin/settings.php', ['section' => 'managemfa']);
+    echo $OUTPUT->notification(get_string('warning_mfadisabled', 'tool_musudo', $url->out()), 'warning');
+}
 
 echo $OUTPUT->render(new \tool_mureport\output\report_full($report));
 
