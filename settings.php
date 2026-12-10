@@ -17,7 +17,7 @@
 // phpcs:disable moodle.Files.BoilerplateComment.CommentEndedTooSoon
 
 /**
- * Roel sudo settings.
+ * Privileged sessions settings.
  *
  * @package    tool_musudo
  * @copyright  2025 Petr Skoda
@@ -33,5 +33,16 @@ $ADMIN->add('roles', new admin_externalpage(
     'tool_musudo_sudoers',
     get_string('sudoers', 'tool_musudo'),
     new moodle_url('/admin/tool/musudo/index.php'),
-    'moodle/site:config'
+    'tool/musudo:view'
 ), $beforesibling);
+
+if ($hassiteconfig) {
+    $settings = new admin_settingpage('tool_musudo_settings', get_string('settings', 'tool_musudo'));
+    $settings->add(new admin_setting_configduration(
+        'tool_musudo/maxduration',
+        new lang_string('maxduration', 'tool_musudo'),
+        new lang_string('maxduration_desc', 'tool_musudo'),
+        HOURSECS
+    ));
+    $ADMIN->add('roles', $settings, $beforesibling);
+}
